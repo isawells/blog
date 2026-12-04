@@ -4,6 +4,8 @@ date: 2026-12-04
 category: tech
 tags: [devsecops, security, ci-cd, gitlab, compliance]
 description: "Why vulnerability alerts belong in the merge request, not an inbox, and how to enforce compliance scanning across every pipeline in an enterprise."
+cover: ./cover.png
+coverAlt: "Illustration of a feature branch passing SAST and SCA scans, with a DAST warning, through a shield-shaped merge request gate into main"
 ---
 
 With agent usage on the rise and autonomous engineering just around the corner, vulnerability detection across the whole enterprise is becoming increasingly important (if it isn't already). The easy answer is to scan everything, all the time, and make sure vulnerabilities get resolved ASAP. That's easy to say and easy to agree with, but much harder to do in practice. The real question is: how?
