@@ -1,6 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../lib/site';
+import { SITE, url } from '../lib/site';
+
+const hobbies = [
+  { name: 'Running', line: 'Miles, not milestones.' },
+  { name: 'Traveling', line: 'Collecting places, one trip at a time.' },
+  { name: 'Reading', line: 'Always somewhere in the middle of a book.' },
+  { name: 'Contemporary dance', line: 'Movement as a second language.' },
+];
 ---
 <Base title="About">
   <div class="page-wrap">
@@ -9,8 +16,33 @@ import { SITE } from '../lib/site';
       <h1>{SITE.author}</h1>
     </header>
     <div class="prose">
-      <p>By day I work on infrastructure: pipelines, clusters and the occasional 3 a.m. page. The rest of the time I draw, write and build small software things for fun. This site is where all three live.</p>
-      <p><em>Add your links here.</em></p>
+      <p>By day I'm a software engineer at State Farm, rebuilding enterprise infrastructure for event-driven architecture. Before that, I spent four years at USAA running GitLab and the CI/CD pipelines behind every engineering team there. I'm also working toward my master's in AI at UT Austin.</p>
+      <p>This site is where I write about tech, review things I love (or don't), and document whatever project has taken over my weekends.</p>
+
+      <h2>Outside of work</h2>
+      <ul class="hobbies">
+        {hobbies.map((h) => (
+          <li>
+            <span class="label">{h.name}</span>
+            <span>{h.line}</span>
+          </li>
+        ))}
+      </ul>
+
+      <h2>Find me</h2>
+      <ul class="about-links">
+        <li><a href="https://www.linkedin.com/in/isabel-wells-960420194/" rel="me">LinkedIn</a></li>
+        <li><a href={url('/isabel-wells-resume.pdf')}>Resume</a> <span class="caption">(PDF)</span></li>
+      </ul>
     </div>
   </div>
 </Base>
+
+<style>
+  .hobbies { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .hobbies li { margin: 0; padding: 1rem 1.1rem; background: var(--paper); display: grid; gap: 0.35rem; align-content: start; }
+  .hobbies .label { color: var(--ink-strong); }
+  .about-links { list-style: none; padding: 0; display: flex; gap: 1.5rem; }
+  .about-links .caption { margin: 0; }
+  @media (max-width: 560px) { .hobbies { grid-template-columns: 1fr; } }
+</style>
