@@ -10,11 +10,11 @@ coverAlt: "Illustration of a feature branch passing SAST and SCA scans, with a D
 
 With agent usage on the rise and autonomous engineering just around the corner, vulnerability detection across the whole enterprise is becoming increasingly important (if it isn't already). The easy answer is to scan everything, all the time, and make sure vulnerabilities get resolved ASAP. That's easy to say and easy to agree with, but much harder to do in practice. The real question is: how?
 
-## Engineers are knee-deep in development, not email
+## Alerts belong where engineers work
 
-Management loves dashboards and emails, and I applaud their vigilance when it comes to rallying the troops around a vulnerability flagged in an email. But when was the last time you met an engineer who regularly checks their email? Let's be honest: most don't.
+Management loves dashboards and emails, and I applaud their vigilance when it comes to rallying the troops around a vulnerability flagged in an email. But email sits outside the place where engineers actually do the work. By the time a scan report lands in an inbox, the code has often already merged, the engineer has moved on to something else, and the alert is competing with everything else that arrived that day.
 
-So when vulnerability alerts arrive mainly by email, from a cron job that scans repositories, they inevitably go up a level to a manager. The manager then has to notify their engineers, who then go in and remediate the vulnerability. That's one step too many, and good DevSecOps and SDLC integration can remove it. And an agent opening merge requests on your behalf won't read that email either.
+So when vulnerability alerts arrive mainly by email, from a cron job that scans repositories, they tend to go up a level to a manager. The manager then has to notify their engineers, who then have to switch context, find the code again, and remediate the vulnerability. That's one step too many, and good DevSecOps and SDLC integration can remove it. It also doesn't work for an agent opening merge requests on your behalf, because an agent won't read email at all.
 
 An engineer who is actively developing should be notified during development, so they can remediate vulnerabilities **prior to merge**. Vulnerabilities introduced on a branch get caught on that branch, and the engineer doesn't have to open a new branch and a new MR just to fix them later. The best time to remediate a vulnerability is while you're still developing.
 
