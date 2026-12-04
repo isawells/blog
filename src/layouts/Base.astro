@@ -13,7 +13,6 @@ const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 
 const nav = [
   { href: url('/'), label: 'Blog', match: (p: string) => p === url('/').replace(/\/$/, '') || p.startsWith(url('/post')) || p.startsWith(url('/tags')) },
-  { href: url('/photos'), label: 'Photos', match: (p: string) => p.startsWith(url('/photos')) },
   { href: url('/about'), label: 'About', match: (p: string) => p.startsWith(url('/about')) },
 ];
 const here = Astro.url.pathname.replace(/\/$/, '');
